@@ -1,7 +1,7 @@
 const express = require('express');
-const cors = require('cors');                // allows the Vite dev server (different port) to call this API
-const fs = require('node:fs/promises');       // async, promise-based fs
-const fsSync = require('node:fs');            // sync fs
+const cors = require('cors');               
+const fs = require('node:fs/promises');    
+const fsSync = require('node:fs');           
 const path = require('node:path');
 
 const app = express();
@@ -9,12 +9,10 @@ const PORT = 3000;
 const DATA_FILE = path.join(__dirname, 'data.json');
 const LOG_FILE = path.join(__dirname, 'log.txt');
 
-app.use(cors());          // enable cross-origin requests from React (e.g. http://localhost:5173)
+app.use(cors());        
 app.use(express.json());
 
-/* ---------------------------------------------------------
-   data.json routes (unchanged from the earlier demo)
---------------------------------------------------------- */
+
 
 app.get('/data', async (req, res) => {
     try {
@@ -44,11 +42,6 @@ app.post('/data', async (req, res) => {
     }
 });
 
-/* ---------------------------------------------------------
-   log.txt routes - power the React "Session Log" page
---------------------------------------------------------- */
-
-// writeFile (async) - overwrites the file
 app.post('/log/write', async (req, res) => {
     try {
         await fs.writeFile(LOG_FILE, `${req.body.message}\n`, 'utf8');
@@ -58,7 +51,6 @@ app.post('/log/write', async (req, res) => {
     }
 });
 
-// appendFile (async) - adds a new line, keeps existing content
 app.post('/log/append', async (req, res) => {
     try {
         await fs.appendFile(LOG_FILE, `${req.body.message}\n`, 'utf8');
@@ -68,7 +60,6 @@ app.post('/log/append', async (req, res) => {
     }
 });
 
-// readFile (async) - reads the whole file
 app.get('/log', async (req, res) => {
     try {
         const content = await fs.readFile(LOG_FILE, 'utf8');
@@ -79,7 +70,6 @@ app.get('/log', async (req, res) => {
     }
 });
 
-// unlink - deletes the file
 app.delete('/log', async (req, res) => {
     try {
         await fs.unlink(LOG_FILE);
